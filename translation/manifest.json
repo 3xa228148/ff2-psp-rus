@@ -1,0 +1,17 @@
+{
+ "format": 1,
+ "game": "ULUS-10263",
+ "result": {
+  "boot_sha1": "930810145b114faf3514eec7c913047d2b1db209",
+  "boot_size": 4785712,
+  "data_sha1": "88bc091d8c37f4cb2f48cd924231364dae894b1b",
+  "data_size": 204896432,
+  "dict_count": 5576,
+  "pool_size": 21656
+ },
+ "source": {
+  "boot_sha1": "9c1d9c880dd83155208ca2ddc7b8458be628a090",
+  "data_sha1": "20c5ac9d25b1d6d2ae6b3b622096e3d8ca239c7b",
+  "eboot_sha1": "49e496e517e95f92c400ec60d5af883c4778fab6"
+ }
+}

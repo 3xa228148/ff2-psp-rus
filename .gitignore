@@ -1,0 +1,31 @@
+# образы и файлы игры не должны попасть в репозиторий
+*.iso
+*.ISO
+*.cso
+*.CSO
+*.zso
+*.ZSO
+*.img
+*.bin
+*.BIN
+*.pbp
+*.PBP
+*.prx
+*.PRX
+*.SFO
+*.sac
+*.ein
+*.gat
+*.wbl
+*.at3
+*.AT3
+*.pmf
+*.PMF
+
+# эмулятор, временные файлы
+*.ppst
+*.log
+__pycache__/
+*.pyc
+.venv/
+venv/

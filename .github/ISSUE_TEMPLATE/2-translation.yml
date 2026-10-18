@@ -1,0 +1,45 @@
+name: Ошибка в переводе
+description: Опечатка, неточный перевод, текст не помещается в окно, непереведённая строка
+title: "[Перевод] "
+labels: ["перевод"]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Что не так
+      options:
+        - Опечатка или ошибка
+        - Неточный или неудачный перевод
+        - Текст не помещается / вылезает за окно
+        - Строка не переведена
+        - Другое
+    validations:
+      required: true
+  - type: input
+    id: place
+    attributes:
+      label: Где в игре
+      description: "Например: Альтаир, разговор с Хильдой / меню «Магия» / бой с Боргеном"
+    validations:
+      required: true
+  - type: textarea
+    id: current
+    attributes:
+      label: Как сейчас
+      description: Текст как он есть в игре
+    validations:
+      required: true
+  - type: textarea
+    id: proposed
+    attributes:
+      label: Как правильно (по вашему мнению)
+  - type: input
+    id: file
+    attributes:
+      label: Файл перевода (если нашли)
+      description: "Например: translation/text/dialogs/story_01.txt, запись === 790 ==="
+  - type: textarea
+    id: screens
+    attributes:
+      label: Скриншот
+      description: Можно перетащить картинку прямо сюда.
