@@ -11,7 +11,7 @@
 Не удалось удалить данные. 
 
 === SLMEject_US_wxt ===
-Memory Stick Duo™ была извлечена. 
+Memory Stick Duo™ извлечена. 
 === SLMLFailed_US_wxt ===
 Не удалось загрузить данные.
 
@@ -35,7 +35,7 @@ Memory Stick Duo™ не вставлена.
 Для сохранения игры нужна Memory Stick Duo™
 со свободным местом не менее 736 КБ.
 
-Удалить какие-нибудь данные? 
+Удалить ненужные данные? 
 === SLMNoSimple_US_wxt ===
 Memory Stick Duo™ не вставлена.
 
