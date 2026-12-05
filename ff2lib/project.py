@@ -51,22 +51,50 @@ def read_keyed(path):
 
 
 def read_grid(path):
-    """Файл участка картинки: '@at X Y' и строки номеров цветов (по 1 hex-цифре на пиксель
-    для 4-битных картинок, по 2 - для 8-битных)."""
+    """Файл участка картинки: директивы '@at X Y' и '@bpp 4|8', строки номеров цветов.
+
+    Каждый пиксель записывается hex-цифрами: одна цифра на пиксель при @bpp 4
+    (значения 0..15), две - при @bpp 8 (0..255). По умолчанию 4 - так записаны все
+    старые сетки. Для 8 бит строка должна быть чётной длины: две цифры на пиксель.
+    Возвращает (x, y, rows); число бит на пиксель отдаёт read_grid_bpp.
+    """
+    x, y, rows, _ = read_grid_bpp(path)
+    return x, y, rows
+
+
+def read_grid_bpp(path):
+    """То же, что read_grid, но возвращает (x, y, rows, бит на пиксель)."""
     x = y = None
+    bpp = 4
     rows = []
+    where = os.path.basename(path)
     with open(path, encoding='utf-8-sig') as f:
-        for line in f:
+        for lineno, line in enumerate(f, 1):
             line = line.strip()
             if not line or line.startswith('#'):
                 continue
             if line.startswith('@at'):
                 x, y = (int(v) for v in line.split()[1:3])
                 continue
-            rows.append([int(ch, 16) for ch in line])
+            if line.startswith('@bpp'):
+                args = line.split()[1:]
+                if len(args) != 1 or args[0] not in ('4', '8'):
+                    raise ValueError('%s:%d: @bpp принимает только 4 или 8' % (where, lineno))
+                bpp = int(args[0])
+                continue
+            if line.startswith('@'):
+                raise ValueError('%s:%d: неизвестная директива %r' % (where, lineno, line.split()[0]))
+            if bpp == 8:
+                if len(line) % 2:
+                    raise ValueError('%s:%d: при @bpp 8 нужно по 2 hex-цифры на пиксель, '
+                                     'а в строке %d цифр' % (where, lineno, len(line)))
+                row = [int(line[i:i + 2], 16) for i in range(0, len(line), 2)]
+            else:
+                row = [int(ch, 16) for ch in line]
+            rows.append(row)
     if x is None:
         raise ValueError('нет строки @at X Y')
-    return x, y, rows
+    return x, y, rows, bpp
 
 
 def read_glyphs(path):
@@ -215,8 +243,15 @@ class Builder:
             return None
         plain = self._unpack(raw)
         try:
-            img = dcgmod.Tiles(plain) if name.endswith('_dcg') else gimmod.Gim(plain)
-            x, y, rows = read_grid(path)
+            x, y, rows, bpp = read_grid_bpp(path)
+            if name.endswith(('_dcg', '_fhr')):
+                # оба плиточных формата (тип 1 и ACG2): выбираем по первым байтам
+                img = dcgmod.open_tiles(plain)
+            else:
+                img = gimmod.Gim(plain)
+            if bpp != img.bpp:
+                raise ValueError('сетка записана для @bpp %d, а в файле %s пиксели по %d бит'
+                                 % (bpp, type(img).__name__, img.bpp))
             img.blit(x, y, rows)
             out = img.save()
         except ValueError as e:
@@ -239,7 +274,7 @@ class Builder:
             new = None
             if e.name in FONTS:
                 new = self.build_font(e.name, x)
-            elif e.name.endswith(('_jim', '_dcg')):
+            elif e.name.endswith(('_jim', '_dcg', '_fhr')):
                 new = self.build_graphic('', e.name, x)
             elif e.name == 'mesdata_US_ein':
                 new = ein
@@ -251,7 +286,7 @@ class Builder:
                     y = x[s.offset:s.offset + s.size]
                     if s.name in FONTS:
                         z = self.build_font(s.name, y)
-                    elif s.name.endswith(('_jim', '_dcg')):
+                    elif s.name.endswith(('_jim', '_dcg', '_fhr')):
                         z = self.build_graphic(e.name, s.name, y)
                     elif s.name == 'mesdata_US_ein':
                         z = ein
