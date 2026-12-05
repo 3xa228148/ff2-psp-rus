@@ -15,6 +15,7 @@ import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 from ff2lib import arcv, boot, font, gim, image, sszl  # noqa: E402
 from ff2lib import project as projmod  # noqa: E402
+from ff2lib import console  # noqa: E402
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 LINES = ['Проверка Memory Stick Duo™.', 'Не вынимайте карту памяти.']
@@ -65,6 +66,7 @@ def draw_back():
 
 
 def main():
+    console.setup()          # UTF-8 и при перенаправленном выводе (Windows)
     draw_back()
     iso = image.read_image(sys.argv[1])
     data = image.read_file(iso, projmod.DATA)

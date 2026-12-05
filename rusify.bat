@@ -1,5 +1,7 @@
 @echo off
 chcp 65001 >nul
+rem Python печатает по-русски: UTF-8 и при перенаправлении вывода в файл
+set PYTHONIOENCODING=utf-8
 setlocal
 title Русификатор Final Fantasy II (PSP)
 

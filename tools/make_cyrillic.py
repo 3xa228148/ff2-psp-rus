@@ -10,6 +10,7 @@ import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 from ff2lib import font as F   # noqa: E402
+from ff2lib import console     # noqa: E402
 
 CYR = 'АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯабвгдеёжзийклмнопрстуфхцчшщъыьэюя'
 # предпочтительные шрифты FF1 (одинаковый генератор, ровный стиль)
@@ -133,6 +134,7 @@ def save(path, glyphs, height, title):
 
 
 def main():
+    console.setup()          # UTF-8 и при перенаправленном выводе (Windows)
     root = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'ff1-psp-rus')
     fonts = load_ff1(root)
     outdir = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'translation', 'fonts')

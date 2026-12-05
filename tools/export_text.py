@@ -13,6 +13,7 @@ import sys
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 from ff2lib import arcv, boot, font, image, sszl, text  # noqa: E402
+from ff2lib import console  # noqa: E402
 
 DATA = '/PSP_GAME/USRDIR/data/ff2_data.bin'
 BOOT = '/PSP_GAME/SYSDIR/BOOT.BIN'
@@ -71,6 +72,7 @@ def boot_category(rec, en):
 
 
 def main():
+    console.setup()          # UTF-8 и при перенаправленном выводе (Windows)
     if len(sys.argv) < 3:
         sys.exit(__doc__)
     iso = image.read_image(sys.argv[1])

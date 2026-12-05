@@ -16,11 +16,17 @@ import hashlib
 import os
 import sys
 
-if sys.version_info < (3, 8):
-    sys.exit('Нужен Python 3.8 или новее (сейчас %d.%d).' % sys.version_info[:2])
-
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+
+from ff2lib import console                                  # noqa: E402
+
+# перенаправленный вывод (файл, канал) на Windows кодируется cp1252, где нет
+# кириллицы: переключаем stdout/stderr на UTF-8 до любых сообщений
+console.setup()
+
+if sys.version_info < (3, 8):
+    sys.exit('Нужен Python 3.8 или новее (сейчас %d.%d).' % sys.version_info[:2])
 
 from ff2lib import image                                   # noqa: E402
 from ff2lib.project import BOOT, DATA, EBOOT, Builder, Project, ProjectError  # noqa: E402

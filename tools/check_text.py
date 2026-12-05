@@ -16,6 +16,7 @@ import sys
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 from ff2lib import arcv, boot, font, image, sszl, text  # noqa: E402
 from ff2lib import project as projmod  # noqa: E402
+from ff2lib import console  # noqa: E402
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 DIALOG_MAX = 384        # ширина текста в окне диалога с портретом, px (шрифт 12a12)
@@ -63,6 +64,7 @@ def codes_of(t):
 
 
 def main():
+    console.setup()          # UTF-8 и при перенаправленном выводе (Windows)
     if len(sys.argv) < 2:
         sys.exit(__doc__)
     iso = image.read_image(sys.argv[1])
